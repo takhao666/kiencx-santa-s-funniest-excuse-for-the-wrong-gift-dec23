@@ -11,6 +11,7 @@ LINE = "In my defense, the reindeer ate the label, and 'for Grandma' and 'for th
 assert 0 < len(LINE) <= 150, "keep it to one short line"
 assert len(LINE.split()) <= 20, "20 words at most"
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
+out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(out_dir, exist_ok=True)
+with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
     f.write(LINE + "\n")
