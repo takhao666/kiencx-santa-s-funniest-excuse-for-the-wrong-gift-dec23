@@ -9,7 +9,7 @@ import os
 LINE = "In my defense, the reindeer ate the label, and 'for Grandma' and 'for the llama' sound identical at 30,000 feet."
 
 assert 0 < len(LINE) <= 150, "keep it to one short line"
-assert len(LINE.split()) <= 20, "20 words at most"
+assert len(LINE.split()) <= 20, "the excuse must stay within 20 words"
 
 out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 os.makedirs(out_dir, exist_ok=True)
